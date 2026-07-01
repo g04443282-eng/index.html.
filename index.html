@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zero To English - من الصفر للاحتراف</title>
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+:root{--blue:#2563eb;--dark:#1e293b;--gray:#f1f5f9;}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif;scroll-behavior:smooth}
+body{background:var(--gray);color:var(--dark)}
+.container{max-width:1100px;margin:0 auto;padding:20px}
+header{background:linear-gradient(135deg,var(--blue),#1d4ed8);color:#fff;padding:90px 20px;text-align:center}
+header h1{font-size:48px;margin-bottom:12px}
+header p{font-size:22px;opacity:.95}
+.btn{background:#fff;color:var(--blue);padding:14px 30px;border:none;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer;transition:.3s;display:inline-block;text-decoration:none}
+.btn:hover{background:var(--dark);color:#fff;transform:translateY(-3px)}
+.btn.blue{background:var(--blue);color:#fff}
+section{margin:60px 0;background:#fff;padding:50px;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.06)}
+h2{text-align:center;margin-bottom:35px;font-size:32px}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:25px}
+.card{background:#f8fafc;border:2px solid #e2e8f0;border-radius:14px;padding:30px;transition:.3s}
+.card:hover{border-color:var(--blue);transform:translateY(-10px);box-shadow:0 12px 25px rgba(37,99,235,.15)}
+.card h3{color:var(--blue);font-size:22px;margin-bottom:12px}
+.card p{color:#475569;margin-bottom:18px;line-height:1.7}
+.price{font-size:26px;font-weight:bold;color:var(--dark);margin:15px 0}
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:999}
+.modal-content{background:#fff;padding:35px;border-radius:16px;max-width:420px;width:90%;text-align:center}
+.modal input{width:100%;padding:14px;margin:12px 0;border:2px solid #e2e8f0;border-radius:10px;font-size:16px;font-family:'Cairo'}
+footer{background:var(--dark);color:#fff;text-align:center;padding:30px;margin-top:60px;border-radius:16px 16px 0 0}
+.whatsapp{position:fixed;bottom:25px;left:25px;background:#25D366;color:#fff;width:65px;height:65px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;text-decoration:none;box-shadow:0 4px 20px rgba(0,0,0,.3)}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;text-align:center}
+.feature{padding:20px}
+.feature h4{color:var(--blue);margin:10px 0}
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState } = React;
+const WHATSAPP_NUM = '201554822619'; // غيري الرقم ده
+
+function App() {
+  const [modalOpen, setModalOpen] = useState(false);
+  const [level, setLevel] = useState(1);
+  const [name, setName] = useState('');
+
+  const levels = [
+    {id:1, title:"المستوى 1: التأسيس", desc:"الحروف، النطق الصح، اول 500 كلمة، تكوين جملة", price:"799ج"},
+    {id:2, title:"المستوى 2: القواعد", desc:"الازمنة البسيطة، السؤال، النفي، ضمائر", price:"899ج"},
+    {id:3, title:"المستوى 3: المحادثة", desc:"جمل يومية، مواقف مطار ومطعم، كسر حاجز الخوف", price:"999ج"},
+    {id:4, title:"المستوى 4: القراءة", desc:"قصص قصيرة، فهم القطع، استراتيجيات قراءة سريعة", price:"1099ج"},
+    {id:5, title:"المستوى 5: الكتابة", desc:"براجراف، ايميل رسمي، CV بالانجليزي", price:"1199ج"},
+    {id:6, title:"المستوى 6: الاحتراف", desc:"ترجمة احترافية من والى الانجليزي + تدريب عمل", price:"1499ج"}
+  ];
+
+  const features = [
+    {icon:"🎥", title:"فيديوهات مسجلة", text:"اتعلم في اي وقت"},
+    {icon:"💬", title:"متابعة واتساب", text:"مع المدرسة مباشر"},
+    {icon:"📜", title:"شهادة معتمدة", text:"بعد كل مستوى"},
+    {icon:"♾️", title:"دخول مدى الحياة", text:"ارجع للكورس اي وقت"}
+  ];
+
+  const openModal = (id) => {
+    setLevel(id);
+    setModalOpen(true);
+  }
+
+  const sendWhatsApp = () => {
+    const msg = `السلام عليكم، انا ${name || 'طالب جديد'} عايز اشترك في ${levels.find(l=>l.id==level).title}`;
+    window.open(`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(msg)}`);
+    setModalOpen(false);
+    setName('');
+  }
+
+  return (
+    <div>
+      <header>
+        <div className="container">
+          <h1>Zero To English</h1>
+          <p>من الصفر لحد ما تترجم وتكتب وتتكلم انجليزي بثقة</p>
+          <a href="#levels" className="btn" style={{marginTop:'25px'}}>ابدأ رحلتك دلوقتي</a>
+        </div>
+      </header>
+
+      <div className="container">
+        <section>
+          <h2>ليه تختار منصتنا؟</h2>
+          <div className="features">
+            {features.map((f,i)=>(
+              <div className="feature" key={i}>
+                <div style={{fontSize:'40px'}}>{f.icon}</div>
+                <h4>{f.title}</h4>
+                <p>{f.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="levels">
+          <h2>مسار التعلم 6 مستويات</h2>
+          <div className="levels">
+            {levels.map(l => (
+              <div className="card" key={l.id}>
+                <h3>{l.title}</h3>
+                <p>{l.desc}</p>
+                <div className="price">{l.price}</div>
+                <button className="btn blue" style={{width:'100%'}} onClick={()=>openModal(l.id)}>اشترك الان</button>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section style={{textAlign:'center'}}>
+          <h2>عن المدرسة</h2>
+          <p style={{fontSize:'18px',lineHeight:'1.8',maxWidth:'700px',margin:'0 auto 20px'}}>
+            انا مدرسة انجليزي خبرة 8 سنين. مهمتي اخدك من الصفر لحد ما تبقى بتفهم وتتكلم وتكتب انجليزي لوحدك بدون ترجمة.<br/>
+            المسار كامل اونلاين + متابعة شخصية على الواتساب.
+          </p>
+          <a href={`https://wa.me/${WHATSAPP_NUM}`} className="btn blue">كلمني واتساب</a>
+        </section>
+      </div>
+
+      <footer>
+        <p>© 2026 Zero To English | 0{WHATSAPP_NUM} | منصة مبنية بـ React JS</p>
+      </footer>
+
+      <a href={`https://wa.me/${WHATSAPP_NUM}`} className="whatsapp">💬</a>
+
+      {modalOpen && (
+        <div className="modal" onClick={()=>setModalOpen(false)}>
+          <div className="modal-content" onClick={e=>e.stopPropagation()}>
+            <h3>احجز مكانك في {levels.find(l=>l.id==level).title}</h3>
+            <p style={{color:'#64748b',margin:'10px 0'}}>السعر: {levels.find(l=>l.id==level).price}</p>
+            <input type="text" placeholder="اكتب اسمك الثلاثي" value={name} onChange={e=>setName(e.target.value)} />
+            <button className="btn blue" style={{width:'100%'}} onClick={sendWhatsApp}>ارسل على واتساب</button>
+            <button className="btn" style={{background:'#e2e8f0',color:'#000',marginTop:'10px',width:'100%'}} onClick={()=>setModalOpen(false)}>الغاء</button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+  </html>
